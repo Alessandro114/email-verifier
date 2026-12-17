@@ -38,6 +38,7 @@ jobs:
           INPUT_PRIV: ${{ secrets.INPUT_PRIV }}
           RESULT_PUB: ${{ secrets.RESULT_PUB }}
           RATE_MS: ${{ inputs.rate_limit_ms }}
+          DIAG: "1"
           OUT: ${{ github.workspace }}/results.enc
         run: bash runner/verify.sh
       - name: Risultati cifrati (inutili senza la nostra chiave privata)
