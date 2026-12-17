@@ -28,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v0.11.11 -R reacherhq/check-if-email-exists -p '*linux*x86_64*.tar.gz' -O /tmp/r.tgz || gh release download v0.11.11 -R reacherhq/check-if-email-exists -p '*linux*.tar.gz' -O /tmp/r.tgz
+          gh release download v0.11.11 -R reacherhq/check-if-email-exists -p 'check_if_email_exists-x86_64-unknown-linux-gnu.tar.gz' -O /tmp/r.tgz
           mkdir -p /tmp/rch && tar -xzf /tmp/r.tgz -C /tmp/rch
           B=$(find /tmp/rch -type f \( -name check_if_email_exists -o -name reacher \) | head -1)
           sudo install -m755 "$B" /usr/local/bin/check-if-email-exists
