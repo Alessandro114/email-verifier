@@ -13,7 +13,7 @@ total=$(grep -c '@' "$w/in.txt"); [ "$total" -gt 0 ] || { echo "::error::lista v
 : > "$w/res.jsonl"; n=0
 while IFS= read -r a; do
   [ -z "$a" ] && continue; n=$((n+1))
-  out=$("$CHECKER" --from noreply@gmail.com "$a" 2>"$w/err.txt"); rc=$?
+  out=$("$CHECKER" --from-email noreply@gmail.com "$a" 2>"$w/err.txt"); rc=$?
   echo "$rc:${#out}" >> "$w/diag.txt"
   if [ -z "$out" ]; then jq -nc --arg e "$a" '{e:$e,r:"unknown"}' >> "$w/res.jsonl"
   else printf '%s' "$out" | jq -c --arg e "$a" '{e:$e, r:(.is_reachable // "unknown"), mx:(.mx.accepts_mail // null), catchall:(.smtp.is_catch_all // null), deliv:(.smtp.is_deliverable // null)}' >> "$w/res.jsonl" 2>/dev/null \
